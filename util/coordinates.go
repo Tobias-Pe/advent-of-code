@@ -1,6 +1,9 @@
 package util
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+)
 
 type Coordinate struct {
 	I, J int
@@ -40,4 +43,8 @@ func (c Coordinate) Up() Coordinate {
 
 func (c Coordinate) Down() Coordinate {
 	return Coordinate{c.I + 1, c.J}
+}
+
+func (c Coordinate) RectangleArea(other Coordinate) int {
+	return int((math.Abs(float64(other.I-c.I)) + 1) * (math.Abs(float64(other.J-c.J)) + 1))
 }
