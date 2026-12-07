@@ -31,3 +31,12 @@ func ReadInts(file string) []int {
 	}
 	return ints
 }
+
+func ReadRunes(file string) []rune {
+	lines := ReadLines(file)
+	var runes []rune
+	for _, line := range lines {
+		runes = append(runes, []rune(line)...)
+	}
+	return runes
+}
