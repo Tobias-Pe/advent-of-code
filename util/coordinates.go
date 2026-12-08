@@ -21,8 +21,8 @@ func (c Coordinate) GetNeighbours8() []Coordinate {
 	return append(c.GetNeighbours(), Coordinate{c.I + 1, c.J + 1}, Coordinate{c.I - 1, c.J + 1}, Coordinate{c.I + 1, c.J - 1}, Coordinate{c.I - 1, c.J - 1})
 }
 
-func (c Coordinate) IsValid(iMax, jMax int) bool {
-	return c.I >= 0 && c.J >= 0 && c.I < iMax && c.J < jMax
+func (c Coordinate) IsValid(iLen, jLen int) bool {
+	return c.I >= 0 && c.J >= 0 && c.I < iLen && c.J < jLen
 }
 
 func (c Coordinate) Add(dI, dJ int) Coordinate {
@@ -47,4 +47,8 @@ func (c Coordinate) Down() Coordinate {
 
 func (c Coordinate) RectangleArea(other Coordinate) int {
 	return int((math.Abs(float64(other.I-c.I)) + 1) * (math.Abs(float64(other.J-c.J)) + 1))
+}
+
+func (c Coordinate) Distance(other Coordinate) (int, int) {
+	return int(math.Abs(float64(c.I - other.I))), int(math.Abs(float64(c.J - other.J)))
 }
