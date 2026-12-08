@@ -40,3 +40,16 @@ func ReadRunes(file string) []rune {
 	}
 	return runes
 }
+
+func ReadGrid(file string) (grid map[Coordinate]string, iLen, jLen int) {
+	lines := ReadLines(file)
+	grid = make(map[Coordinate]string)
+	for i, line := range lines {
+		for j, r := range line {
+			grid[Coordinate{i, j}] = string(r)
+			jLen = max(j, jLen)
+		}
+		iLen = max(iLen, i)
+	}
+	return grid, iLen + 1, jLen + 1
+}
