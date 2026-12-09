@@ -41,6 +41,15 @@ func ReadRunes(file string) []rune {
 	return runes
 }
 
+func ReadStrings(file string) []string {
+	lines := ReadLines(file)
+	var s []string
+	for _, line := range lines {
+		s = append(s, line)
+	}
+	return s
+}
+
 func ReadGrid(file string) (grid map[Coordinate]string, iLen, jLen int) {
 	lines := ReadLines(file)
 	grid = make(map[Coordinate]string)
